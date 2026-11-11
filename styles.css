@@ -679,6 +679,7 @@ a.project-badge:hover {
 .project-lavender { background: var(--lavender); }
 .project-sage { background: var(--sage); }
 .project-coral { background: #ff7253; }
+.project-hacktober { background: #ffd9b3; }
 
 .project-top {
   display: flex;
@@ -960,6 +961,307 @@ a.project-badge:hover {
 .carbon-arrow {
   font: 700 28px/1 var(--mono);
   margin-bottom: 30px;
+}
+
+/* 07: October Calendar Visual */
+.visual-calendar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  position: relative;
+  background: var(--paper);
+  min-height: 190px;
+}
+
+.calendar-hanger {
+  position: absolute;
+  top: 8px;
+  display: flex;
+  gap: 80px;
+  z-index: 3;
+}
+
+.cal-ring {
+  width: 10px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  border-radius: 99px;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.calendar-sheet {
+  width: 100%;
+  max-width: 250px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.calendar-head {
+  background: var(--coral);
+  color: #ffffff;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ink);
+}
+
+.cal-month-title {
+  font: 700 13px var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.cal-year-tag {
+  font: 700 11px var(--mono);
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.calendar-grid-wrapper {
+  padding: 8px 10px 10px;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font: 700 9px var(--mono);
+  color: #666;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed rgba(23, 23, 23, 0.2);
+  padding-bottom: 3px;
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.cal-empty {
+  display: block;
+}
+
+.cal-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 17px;
+  font: 600 9px var(--mono);
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+.cal-day.day-event {
+  background: var(--coral);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0.5px 0.5px 0 var(--ink);
+  cursor: pointer;
+  transform: scale(1.08);
+}
+
+.cal-day.day-end {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.calendar-stamp {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font: 700 9px/1.1 var(--mono);
+  text-align: center;
+  transform: rotate(8deg);
+  box-shadow: 2px 2px 0 var(--ink);
+  z-index: 2;
+}
+
+/* Hacktoberfest Showcase Layout & Project Sublist */
+.project-hacktober {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 36px;
+  padding: 30px;
+}
+
+.hacktober-hero-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.hacktober-hero-side h3 {
+  font-size: 30px;
+  letter-spacing: -0.05em;
+  margin: 10px 0 6px;
+}
+
+.hacktober-lede {
+  color: #3f3933;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.hacktober-projects-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sublist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+  font: 700 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sublist-counter {
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+}
+
+.project-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sublist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fffdf5;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sublist-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.sublist-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.sublist-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sublist-pill {
+  font: 700 8.5px var(--mono);
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 2px 7px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sublist-num {
+  font: 700 10px var(--mono);
+  color: #777;
+}
+
+.sublist-item-main h4 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 3px;
+  letter-spacing: -0.02em;
+}
+
+.sublist-item-main p {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #555149;
+  margin: 0;
+}
+
+.sublist-item-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sublist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 11px var(--mono);
+  padding: 6px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sublist-btn:hover {
+  transform: translate(1px, -1px);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.github-btn {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.demo-btn {
+  background: var(--coral);
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .project-hacktober {
+    grid-column: 1;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sublist-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .sublist-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
 
 /* 04 / Skills Section */
@@ -1627,6 +1929,8 @@ a.behind-val:hover {
 
 /* ---- Mobile navbar fixes ---- */
 
+html, body { overflow-x: clip; }
+
 /* make the `hidden` attribute win again */
 .mobile-menu[hidden] { display: none; }
 
@@ -1656,39 +1960,6 @@ a.behind-val:hover {
     max-height: calc(100dvh - 60px);
   }
   html { scroll-padding-top: 62px; }
-}
-
-/* on very small phones, brand + resume button + Menu don't fit in one row */
-@media (max-width: 480px) {
-  .nav-cta { display: none; }          /* resume link is already inside the menu */
-  .menu-toggle { margin-left: auto; }
-}
-
-/* ---- Mobile navbar + layout fixes ---- */
-.mobile-menu[hidden] { display: none; }
-
-@media (min-width: 901px) {
-  .mobile-menu { display: none !important; }
-}
-
-html, body { overflow-x: clip; }
-
-@media (max-width: 900px) {
-  .mobile-menu {
-    max-height: calc(100dvh - 80px);
-    overflow-y: auto;
-  }
-  .mobile-menu a {
-    padding: 12px 0;
-    border-bottom: 1.5px solid rgba(23, 23, 23, 0.12);
-  }
-  .mobile-menu a:last-child { border-bottom: 0; }
-  html { scroll-padding-top: 76px; }
-}
-
-@media (max-width: 640px) {
-  .mobile-menu { top: 60px; max-height: calc(100dvh - 60px); }
-  html { scroll-padding-top: 62px; }
 
   .hero h1 { font-size: clamp(2.4rem, 11.5vw, 3.4rem); }
 
@@ -1698,8 +1969,9 @@ html, body { overflow-x: clip; }
   .timeline-card { grid-column: 1; grid-row: auto; }
 }
 
+/* on very small phones, brand + resume button + Menu don't fit in one row */
 @media (max-width: 480px) {
-  .nav-cta { display: none; }
+  .nav-cta { display: none; }          /* resume link is already inside the menu */
   .menu-toggle { margin-left: auto; }
 }
 
