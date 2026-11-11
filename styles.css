@@ -1233,6 +1233,11 @@ a.project-badge:hover {
   box-shadow: 2.5px 2.5px 0 var(--ink);
 }
 
+.dev-btn {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
 .github-btn {
   background: var(--ink);
   color: #ffffff;
@@ -1241,6 +1246,11 @@ a.project-badge:hover {
 .demo-btn {
   background: var(--coral);
   color: #ffffff;
+}
+
+.sublist-item-main h4 a:hover {
+  text-decoration: underline;
+  color: var(--coral);
 }
 
 @media (max-width: 1024px) {
